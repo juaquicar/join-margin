@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "CAB-17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.983975098,
+          37.390134898
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.985528069,
+          37.390089932
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.984656504,
+          37.390503619
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.98329822,
+          37.39019785
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-33",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.982675673,
+          37.390017986
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-44",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.982007851,
+          37.38974819
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-51",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.981736194,
+          37.390656504
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-63",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.983083158,
+          37.389352489
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-70",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.985086627,
+          37.389280544
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "CAB-82",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.982098403,
+          37.390647511
+        ]
+      },
+      "properties": {}
+    }
+  ]
+}

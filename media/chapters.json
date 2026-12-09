@@ -1,0 +1,32 @@
+[
+  {
+    "visual": "opening",
+    "en": ["Three metres to a different answer", "A fibre cabinet appears to belong to the east sector. A crew might use that assignment to plan a visit, or an analyst might use it to count coverage. Look closer. The cabinet sits just a few metres from the line. How far would the recorded position have to move for the answer on the map to change?"],
+    "es": ["Tres metros para cambiar la respuesta", "Un armario de fibra parece pertenecer al sector este. Una cuadrilla podría usar esa asignación para planificar una visita. Un analista podría usarla para calcular la cobertura. Al acercarnos, vemos que el armario está a pocos metros de la línea. ¿Cuánto tendría que desplazarse la posición registrada para que el mapa diera otra respuesta?"]
+  },
+  {
+    "visual": "fiber",
+    "en": ["Give the GPS an error radius", "This is Join Margin. In this synthetic fibre scenario, cabinet seventeen is assigned to the east sector. At zero metres of uncertainty, its recorded position is inside that sector. Now set the radius to twelve metres. The circle reaches the shared boundary. The short white segment points to the nearest place where the assignment becomes sensitive."],
+    "es": ["Dale al GPS un radio de error", "Esto es Join Margin. En este escenario ficticio, el armario diecisiete cae dentro del sector este. Con un radio de cero metros, el análisis se limita a su posición registrada. Subimos el radio a doce metros. El círculo alcanza el límite compartido. El segmento blanco señala el punto del borde más cercano que hace sensible la asignación."]
+  },
+  {
+    "visual": "method",
+    "en": ["Follow the witness", "The Rust engine checks membership at the recorded position. It indexes polygon edges with an R tree and projects the point onto the nearest segment. It checks holes and disconnected polygon parts too. The witness carries the zone identifier and the indices of the polygon, ring, and edge. The distance uses a local planar approximation. The circle describes a bound on position error."],
+    "es": ["Sigue el testigo", "El motor en Rust comprueba a qué zonas pertenece la posición registrada. Indexa los bordes de los polígonos con un árbol R y proyecta el punto sobre el segmento más cercano. También comprueba los huecos y las partes separadas. El testigo conserva el identificador de zona y los índices del polígono, del anillo y del segmento. La distancia usa una aproximación plana local. El círculo representa un límite del error de posición."]
+  },
+  {
+    "visual": "district",
+    "en": ["The same question on another map", "A bus stop is close to a district boundary. A delivery van is just outside a geofence. The same calculation works in both cases. Load your own point and polygon files in the browser. The WebAssembly engine processes those files on your device. Each point can also carry its own uncertainty radius."],
+    "es": ["La misma pregunta en otro mapa", "Una parada de autobús queda cerca del límite entre distritos. Una furgoneta se registra justo fuera de una geocerca. El mismo cálculo sirve en los dos casos. Abre tus propios archivos de puntos y polígonos en el navegador. El motor WebAssembly procesa esos archivos en tu equipo. Cada punto también puede llevar su propio radio de incertidumbre."]
+  },
+  {
+    "visual": "terminal",
+    "en": ["Make uncertainty part of the workflow", "The command line writes a JSON report. Export the witness layer and open it in QGIS alongside your inputs. In continuous integration, set a limit on the number of sensitive points and let the job fail if the dataset crosses that limit. The calculation measures what the input geometry and radius allow. Changing those assumptions can change the result."],
+    "es": ["Incorpora la incertidumbre al flujo de trabajo", "La terminal genera un informe JSON. Puedes exportar la capa de testigos y abrirla en QGIS junto a los datos originales. En integración continua, fija un máximo de puntos sensibles. El proceso fallará si se supera ese límite. El cálculo depende de la geometría y del radio que declares. Si cambian esos supuestos, también puede cambiar el resultado."]
+  },
+  {
+    "visual": "closing",
+    "en": ["Find the edge before it matters", "Join Margin is open source under the MIT license. Try the interactive dossier, run the three examples, or audit a map that matters to you. You can find the repository, the demo, and both versions of this film on the project page."],
+    "es": ["Encuentra el borde antes de que importe", "Join Margin es software libre con licencia MIT. Prueba el dossier interactivo, ejecuta los tres ejemplos o audita un mapa que te importe. En la página del proyecto encontrarás el repositorio, la demostración y las dos versiones de este documental."]
+  }
+]

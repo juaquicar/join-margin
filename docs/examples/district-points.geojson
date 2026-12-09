@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "STOP-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.16964038,
+          41.390044966
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "STOP-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.170503467,
+          41.389721211
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "STOP-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.168225877,
+          41.390521606
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "STOP-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.171282643,
+          41.389928054
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "STOP-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.171018922,
+          41.389370476
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "STOP-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.167866257,
+          41.390017986
+        ]
+      },
+      "properties": {}
+    }
+  ]
+}

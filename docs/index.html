@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the nearest position that can change a spatial join. An open-source Rust and WebAssembly tool for point-to-polygon uncertainty.">
+  <meta name="theme-color" content="#101619">
+  <title>Join Margin — How far until your map changes its mind?</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="brand" href="./"><span aria-hidden="true">◈</span> Join Margin</a>
+    <nav aria-label="Main"><a href="#method">Method</a><a href="#films">Films</a><a href="https://github.com/juaquicar/join-margin">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro wrap" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">POSITIONAL UNCERTAINTY / SPATIAL JOINS</p>
+        <h1 id="headline">How far until your map <em>changes its mind?</em></h1>
+      </div>
+      <p>Measure how far a point can move before it hits a zone edge. Replay the uncertainty, see the boundary responsible, and export the evidence.</p>
+    </section>
+    <section class="lab wrap" aria-label="Interactive spatial join audit">
+      <div class="toolbar">
+        <label>Scenario
+          <select id="demo">
+            <option value="fiber">Fibre coverage</option>
+            <option value="district">District assignment</option>
+            <option value="geofence">Vehicle geofence</option>
+            <option value="custom">Your GeoJSON</option>
+          </select>
+        </label>
+        <button id="export" disabled>Download witnesses</button>
+      </div>
+      <form class="uploads" id="uploads" hidden>
+        <label>Point layer <input type="file" id="points" accept=".geojson,.json,application/geo+json"></label>
+        <label>Zone layer <input type="file" id="zones" accept=".geojson,.json,application/geo+json"></label>
+        <button>Audit files</button>
+      </form>
+      <div class="lab-body">
+        <div class="map-panel">
+          <div class="map-heading"><span id="scenario-label">FIBRE COVERAGE</span><span id="dataset-kind">SYNTHETIC SCENARIO</span></div>
+          <canvas id="map" aria-label="Plot of zones, audited points, and the selected nearest-boundary witness" role="img"></canvas>
+          <div class="legend"><span><i class="stable"></i> Outside the radius</span><span><i class="risk"></i> Boundary within radius</span><span><i class="witness"></i> Nearest boundary</span></div>
+        </div>
+        <div class="inspector">
+          <label class="radius-label" for="radius">GPS error radius <output id="radius-value" for="radius">12 m</output></label>
+          <input type="range" min="0" max="60" value="12" id="radius">
+          <div class="scale" aria-hidden="true"><span>0 m</span><span>60 m</span></div>
+          <p class="metric" id="metric">—</p>
+          <p class="muted" id="summary" role="status">Loading audit engine…</p>
+          <div class="selection">
+            <label for="point">Inspect a point</label>
+            <select id="point" disabled><option>Loading points…</option></select>
+            <p class="margin" id="margin">—</p>
+            <p class="muted" id="detail"></p>
+            <button type="button" id="zoom" aria-pressed="false" disabled>Zoom to witness</button>
+          </div>
+        </div>
+      </div>
+      <div class="audit-table" role="region" aria-label="Audited points" tabindex="0">
+        <table>
+          <caption class="sr-only">Nearest boundary and uncertainty for each point</caption>
+          <thead><tr><th scope="col">Point</th><th scope="col">At recorded position</th><th scope="col">Nearest zone edge</th><th scope="col">Margin</th><th scope="col">Radius</th><th scope="col">Result</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="table-note" class="muted table-note" hidden></p>
+      <noscript><p class="table-note">The interactive audit requires JavaScript and WebAssembly. The CLI works offline.</p></noscript>
+    </section>
+    <section class="dossier wrap" id="method" aria-labelledby="method-title">
+      <p class="eyebrow">TECHNICAL DOSSIER</p>
+      <h2 id="method-title">A distance you can inspect.</h2>
+      <div class="cards">
+        <article><h3>1 / Classify the recorded point</h3><p>Keep every zone whose interior contains the point and every zone whose edge it touches. Shared borders, overlapping polygons and holes stay visible in the report.</p></article>
+        <article><h3>2 / Find the nearest edge</h3><p>Project the input to a local plane. An R-tree indexes each ring segment, and Rust computes the nearest point on those segments. The result includes a zone ID and the original polygon, ring and segment indices.</p></article>
+        <article><h3>3 / Replay the error radius</h3><p>A closed disk can touch a zone boundary when its radius reaches the margin. A point can supply its own <code>radius_m</code>. The JSON report lists every zone edge within reach, with one nearest witness per zone.</p></article>
+      </div>
+      <div class="split">
+        <article>
+          <h3>Run it in CI or open the evidence in QGIS</h3>
+          <p>Export the witness layer and inspect the segments next to your source layers. A CI gate can fail when the number of sensitive points exceeds your limit.</p>
+          <pre><code>cargo run --release -- \
+  --points docs/examples/fiber-points.geojson \
+  --zones docs/examples/fiber-zones.geojson \
+  --radius 12 --max-sensitive 0 \
+  --witnesses witnesses.geojson &gt; report.json</code></pre>
+        </article>
+        <article>
+          <h3>Input and interpretation</h3>
+          <p>Use WGS84 GeoJSON FeatureCollections with unique feature IDs. The footprints may span up to 2° on each axis, within ±80° latitude, on one side of the antimeridian. Distances are local planar estimates on a spherical Earth.</p>
+          <p>The audit treats zone geometry as fixed and positional error as a bound. It reports possible boundary contact, including tangency and points already on an edge. It does not estimate probability or choose a winner among overlapping zones.</p>
+          <p>Files open locally in the browser. The demo uses synthetic datasets.</p>
+        </article>
+      </div>
+    </section>
+    <section class="dossier wrap" id="films" aria-labelledby="films-title">
+      <p class="eyebrow">DOCUMENTARY / DOCUMENTAL</p>
+      <h2 id="films-title">The edge that changes the answer.</h2>
+      <p>Follow a fibre cabinet from a confident-looking assignment to the edge that makes it sensitive.</p>
+      <div class="film-links">
+        <a href="https://github.com/juaquicar/join-margin/releases/download/v0.1.0/join-margin-en.mp4">English film ↓</a>
+        <a href="https://github.com/juaquicar/join-margin/releases/download/v0.1.0/join-margin-es.mp4" lang="es">Documental en español ↓</a>
+      </div>
+      <p lang="es">Cruza puntos con polígonos y mide la distancia al borde que puede cambiar la asignación. Explora el radio de error del GPS, abre tus propias capas GeoJSON y descarga la evidencia para QGIS.</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>Join Margin · MIT</span><a href="https://juanma.quijada.uk/">Juanma Quijada ↗</a></footer>
+</body>
+</html>

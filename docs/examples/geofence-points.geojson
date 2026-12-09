@@ -1,0 +1,79 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "VAN-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.127621298,
+          51.507017986
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "VAN-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.129311807,
+          51.50655034
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "VAN-12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.125887443,
+          51.507170871
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "VAN-20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.125020515,
+          51.507548585
+        ]
+      },
+      "properties": {
+        "radius_m": 12
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VAN-25",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.123907958,
+          51.506829129
+        ]
+      },
+      "properties": {}
+    },
+    {
+      "type": "Feature",
+      "id": "VAN-36",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.126898858,
+          51.506964027
+        ]
+      },
+      "properties": {}
+    }
+  ]
+}
