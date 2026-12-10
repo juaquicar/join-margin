@@ -2,7 +2,7 @@
 name = "join-margin"
 version = "0.1.0"
 edition = "2024"
-license = "MIT"
+license = "MIT OR Apache-2.0"
 description = "Measure the distance to the nearest spatial-join change"
 repository = "https://github.com/juaquicar/join-margin"
 

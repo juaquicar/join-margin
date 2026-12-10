@@ -53,4 +53,4 @@ Pull requests are welcome. A small input pair and the expected boundary or membe
 
 [OpenGeo.Tools](https://opengeo.tools/techniques/spatial-joins) shows how a spatial join can preserve ambiguous memberships, and its [join sensitivity experiment](https://opengeo.tools/techniques/foundations/keys-quality-and-joins) shows how positional error can affect eligibility. Join Margin packages nearest-edge uncertainty audits as a local browser tool, a Rust CLI, a QGIS witness layer, and a CI gate.
 
-[MIT](LICENSE)
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
