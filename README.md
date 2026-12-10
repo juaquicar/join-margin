@@ -47,7 +47,7 @@ scripts/build-web.sh
 python3 -m http.server 8765 -d docs
 ```
 
-Pull requests are welcome. A small input pair and the expected boundary or membership make a useful test case. See the [film sources](media/README.md) to reproduce the documentary.
+Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). A small input pair and the expected boundary or membership make a useful test case. See the [film sources](media/README.md) to reproduce the documentary.
 
 ## Related work
 
